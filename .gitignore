@@ -1,0 +1,36 @@
+# dependencies / builds
+node_modules/
+dist/
+build/
+.expo/
+web-build/
+*.apk
+*.aab
+*.tsbuildinfo
+
+# secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.pypirc
+google-services.json
+GoogleService-Info.plist
+
+# local Claude Code settings
+.claude/settings.local.json
+
+# misc
+.DS_Store
+*.log
+npm-debug.log*
+
+# case study source (not ours to publish)
+*.pptx
+.~lock.*#

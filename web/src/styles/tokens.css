@@ -1,0 +1,82 @@
+/* MedSathi design tokens. Keep values identical to mobile/src/theme.ts (see docs/DESIGN.md).
+   Load in index.html: Atkinson Hyperlegible 400 and 700. No other font. */
+:root {
+  color-scheme: light;
+  --bg: #F7F6F2;            /* warm off-white canvas */
+  --surface: #FFFFFF;       /* ONLY primary interactive surfaces */
+  --tint: #EEECE4;          /* grouping and emphasis instead of shadows */
+  --text: #18181B;
+  --text-muted: #3F3F46;
+  --accent: #0F766E;        /* the one accent: actions and current location */
+  --on-accent: #FFFFFF;
+  --line: #DAD7CD;          /* 1px decorative dividers only */
+  --border: #71717A;        /* control outlines */
+  --taken: #14532D;         /* taken, due and missed are for dose status only */
+  --due: #754503;
+  --missed: #991B1B;
+  --focus: #18181B;
+
+  --font: "Atkinson Hyperlegible", Verdana, sans-serif;
+
+  --text-scale: 1;          /* 1 to 2, from profile.text_scale */
+  --fs-body: 1.125rem;      /* 18px: the smallest size anywhere */
+  --fs-large: 1.375rem;
+  --fs-title: 1.75rem;
+  --fs-display: 2.5rem;
+  --fs-time: 3.5rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius: 8px;
+  --touch: 48px;            /* every control */
+  --touch-action: 52px;     /* minimum for primary actions */
+  --touch-main: 60px;       /* the screen's main action, e.g. Mark as taken */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-contrast="high"]) {
+    color-scheme: dark;
+    --bg: #18181A; --surface: #242427; --tint: #2C2C30; --text: #F7F6F2; --text-muted: #D4D4D8;
+    --accent: #5FC4B6; --on-accent: #0B1F1C; --line: #3F3F46; --border: #909099;
+    --taken: #8FD6A4; --due: #F0C56B; --missed: #FFABA3; --focus: #F7F6F2;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+    --bg: #18181A; --surface: #242427; --tint: #2C2C30; --text: #F7F6F2; --text-muted: #D4D4D8;
+    --accent: #5FC4B6; --on-accent: #0B1F1C; --line: #3F3F46; --border: #909099;
+    --taken: #8FD6A4; --due: #F0C56B; --missed: #FFABA3; --focus: #F7F6F2;
+}
+
+/* Must stay last: high contrast overrides both colour schemes. */
+:root[data-contrast="high"] {
+  color-scheme: dark;
+  --bg: #000000; --surface: #000000; --tint: #000000; --text: #FFFFFF; --text-muted: #FFFFFF;
+  --accent: #FFFFFF; --on-accent: #000000; --line: #FFFFFF; --border: #FFFFFF;
+  --taken: #8CFF9A; --due: #FFD400; --missed: #FFB8B0; --focus: #FFD400;
+}
+
+html { font-size: calc(100% * var(--text-scale)); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+h1 { font-size: var(--fs-display); }
+h2 { font-size: var(--fs-large); }
+/* Medicine times and doses line up digit for digit. */
+time, .tabular { font-variant-numeric: tabular-nums; }
+button, input, select, textarea { font: inherit; min-height: var(--touch); border-radius: var(--radius); }
+.button-primary, .button-secondary { min-height: var(--touch-action); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }

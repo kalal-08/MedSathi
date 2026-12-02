@@ -1,0 +1,70 @@
+/* Layout and components. Colours and sizes come from tokens.css only. */
+* { box-sizing: border-box; }
+main { max-width: 38rem; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-7); overflow-wrap: anywhere; }
+/* The width cap stops long words breaking in two at 2x text on a phone. */
+h1 { margin: 0 0 var(--space-4); font-size: min(var(--fs-display), 13vw); }
+h2 { margin: var(--space-5) 0 var(--space-2); }
+p { margin: var(--space-2) 0; }
+[role="status"]:empty { margin: 0; }
+.muted { color: var(--text-muted); }
+
+label { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-4); font-weight: 700; }
+input, textarea { width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 400; }
+label.check { flex-direction: row; align-items: center; gap: var(--space-3); min-height: var(--touch); }
+label.check input { width: 1.75rem; min-height: 1.75rem; accent-color: var(--accent); }
+fieldset { margin: var(--space-4) 0; padding: var(--space-2) 0 var(--space-4); border: 0; border-top: 1px solid var(--line); min-width: 0; }
+/* Floating the legend keeps the divider above it instead of through it. */
+legend { float: left; width: 100%; padding: var(--space-2) 0 0; font-weight: 700; font-size: var(--fs-large); }
+legend + * { clear: both; }
+
+button { padding: var(--space-2) var(--space-4); cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text); font-weight: 700; }
+button:disabled { cursor: progress; border-style: dashed; }
+.button-primary { display: block; width: 100%; min-height: var(--touch-main); margin-top: var(--space-5); border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.button-secondary { margin-top: var(--space-3); }
+
+.choices { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.choice { min-width: var(--touch); }
+/* Pressed is shown by fill, thicker outline and underline, not colour alone. */
+.choice[aria-pressed="true"], .choice[aria-current="page"] { background: var(--tint); border: 3px solid var(--accent); text-decoration: underline; }
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) 0; border-top: 1px solid var(--line); }
+.rows h2 { margin: 0; }
+.rows p { margin: var(--space-1) 0 0; }
+.suggestions .rows > li { padding: 0; }
+.suggestions button { display: flex; flex-direction: column; width: 100%; padding: var(--space-2) var(--space-3); border: 0; text-align: left; background: var(--surface); }
+.suggestions span { font-weight: 400; }
+
+nav.choices { margin: 0 0 var(--space-5); }
+a { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--accent); }
+.steps { margin: var(--space-4) 0; padding-left: 1.5em; }
+.steps > li { padding: var(--space-2) var(--space-2) var(--space-4); border-top: 1px solid var(--line); }
+.steps > li::marker { font-weight: 700; font-size: var(--fs-large); }
+.steps h2 { margin: 0 0 var(--space-2); font-size: var(--fs-large); }
+.steps ul { margin: 0; padding-left: 1.25em; }
+.steps .warning { background: var(--tint); }
+
+.notice { margin-top: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--tint); border: 1px solid var(--line); border-radius: var(--radius); font-weight: 700; }
+.sign-out { margin-top: var(--space-7); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+
+.share { margin-top: var(--space-6); padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.code { font-size: var(--fs-title); font-weight: 700; letter-spacing: 0.2em; font-variant-numeric: tabular-nums; }
+.figure { font-size: var(--fs-display); font-weight: 700; }
+.missed { color: var(--missed); }
+.days-box { container-type: inline-size; }
+.days { width: 100%; border-collapse: collapse; }
+.days caption { text-align: left; padding-bottom: var(--space-2); }
+.days th, .days td { padding: var(--space-2) var(--space-1); border-top: 1px solid var(--line); text-align: right; }
+.days th:first-child { text-align: left; }
+.days tbody th { font-weight: 400; }
+.bar { display: block; height: 0.5rem; margin-top: var(--space-1); border: 1px solid var(--border); }
+.bar > span { display: block; height: 100%; background: var(--taken); }
+/* Large text on a phone leaves no room for four columns: each day stacks, with a label on every number. */
+@container (max-width: 20rem) {
+  .days, .days caption, .days tbody, .days tr, .days th, .days td { display: block; }
+  .days thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .days tr { padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+  .days th, .days td { padding: 0; border: 0; text-align: left; }
+  .days tbody th { font-weight: 700; }
+  .days td::before { content: attr(data-label) ": "; }
+}
